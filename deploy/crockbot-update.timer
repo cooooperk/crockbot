@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly crockbot update
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1h
+Persistent=true
+Unit=crockbot-update.service
+
+[Install]
+WantedBy=timers.target

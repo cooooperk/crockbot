@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>crockbot</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="gate" class="gate" hidden>
+    <form id="gate-form" class="gate-card">
+      <p class="wordmark">crockbot</p>
+      <h1>Enter the passphrase</h1>
+      <p class="muted">This keeps the bot for people on your network who know it.</p>
+      <input id="passphrase" type="password" autocomplete="current-password" placeholder="Passphrase" required>
+      <button type="submit">Continue</button>
+      <p id="gate-error" class="gate-error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="side-top">
+        <span class="wordmark label">crockbot</span>
+        <button type="button" id="collapse" class="icon-btn" aria-label="Collapse sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+      <button type="button" id="new-chat" class="new-chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="label">New chat</span>
+      </button>
+      <p class="section-label label">Bots</p>
+      <ul id="bot-list" class="side-list"></ul>
+      <button type="button" id="create-bot" class="side-row create-bot">
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="label">Create a bot</span>
+      </button>
+      <p class="section-label label">Routines</p>
+      <ul id="routine-list" class="side-list"></ul>
+      <button type="button" id="add-routine" class="side-row create-bot">
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="label">Add a routine</span>
+      </button>
+      <p class="section-label label">Chats</p>
+      <ul id="chat-list" class="side-list chats"></ul>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
+    <main>
+      <header class="topbar">
+        <button type="button" id="nav-open" class="icon-btn nav-open" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <span class="top-spacer"></span>
+        <div class="who">
+          <button type="button" id="bot-chip" class="bot-chip" aria-haspopup="menu" aria-expanded="false" aria-label="Choose a bot"></button>
+          <div id="bot-menu" class="bot-menu" role="menu" hidden></div>
+        </div>
+        <button type="button" id="private-toggle" class="private-toggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 2.2"/></svg>
+          Private
+        </button>
+      </header>
+      <div id="stage" class="stage home">
+        <div class="hero-block">
+          <h1>What should we work on?</h1>
+          <p id="hero-note" class="hero-note">This window is Crock.</p>
+        </div>
+        <div id="thread" class="thread" aria-live="polite"></div>
+        <form id="composer" class="composer">
+          <label class="sr" for="input">Message</label>
+          <textarea id="input" rows="1" placeholder="Ask anything…"></textarea>
+          <div class="composer-tools">
+            <div class="mode">
+              <button type="button" id="mode-btn" class="mode-btn" aria-haspopup="menu" aria-expanded="false">Auto <span class="chev" aria-hidden="true">▾</span></button>
+              <div id="mode-menu" class="mode-menu" role="menu" hidden></div>
+            </div>
+            <button type="submit" id="send" class="send" aria-label="Send" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7M7 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+        <div id="starters" class="starters"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal" class="overlay" hidden></div>
+  <div id="drawer" class="drawer" hidden>
+    <div class="scrim" data-close-drawer></div>
+    <div id="drawer-panel" class="panel" role="dialog" aria-label="Bot details"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

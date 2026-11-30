@@ -1,0 +1,8 @@
+[Unit]
+Description=Pull crockbot from GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/crockbot
+ExecStart=/bin/sh /opt/crockbot/deploy/update.sh

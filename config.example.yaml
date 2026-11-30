@@ -1,0 +1,45 @@
+# Copy this file to config.yaml. On a PC, both URLs can point at one Ollama.
+# On the Pis, admin stays on the Pi 3B and worker.url is the Pi 5.
+
+host: 0.0.0.0
+port: 8080
+
+# Leave blank to leave the page open on your LAN. Set a phrase to require it.
+passphrase: ""
+
+admin:
+  url: http://127.0.0.1:11434
+  model: qwen2.5:0.5b
+  fallback_model: gemma3:270m
+  num_ctx: 512
+
+worker:
+  # Pi 5 address, for example http://192.168.1.50:11434
+  url: http://127.0.0.1:11434
+  # Used when a named model below is missing. llama3.2:3b fits an 8 GB or 16 GB Pi 5.
+  model: llama3.2:3b
+  num_ctx: 2048
+  # One model is loaded at a time. Fast writes the short notes. Careful writes the
+  # single answer when Crock asks for it. On a 16 GB Pi 5, gemma4:e4b is the useful
+  # careful model. gemma4:12b fits and is much slower. Leave careful unset until it is pulled.
+  models:
+    - id: fast
+      model: llama3.2:3b
+
+# Picture follows the board. 0 is a hexagon, 3 and 3B are triangles, 4 is a square, 5 is a pentagon.
+# Color is chosen once per Pi. Crock uses the admin board. Worker uses the worker board.
+device:
+  admin_pi: "3"
+  admin_color: "#ef6f6c"
+  worker_pi: "5"
+  worker_color: "#7c9cff"
+
+limits:
+  fast_predict: 280
+  auto_predict: 520
+  expert_predict: 800
+  expert_steps: 3
+  auto_goals: 5
+  history_messages: 6
+
+database: data/crockbot.db
